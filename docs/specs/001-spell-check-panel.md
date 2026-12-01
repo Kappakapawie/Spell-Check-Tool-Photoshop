@@ -62,7 +62,7 @@ or learn it for good. The panel never changes my document.
 ## Implementation Decisions
 
 - **Plugin type:** a UXP panel plugin, manifest v5, minimum Photoshop version 24.0,
-  loaded with Adobe's UXP Developer Tool for M1. No build step if avoidable; any
+  installed by double-clicking a `.ccx` package (Creative Cloud desktop app), also for M1; no UXP Developer Tool. No build step if avoidable; any
   third-party code is vendored.
 - **Three modules:**
   - **Checker core:** pure JavaScript, no Photoshop or UXP APIs. Interface, roughly:

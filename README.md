@@ -22,4 +22,10 @@ Node 18+ (no install needed):
 npm test
 ```
 
+Packing a plugin folder into an installable `.ccx` (double-click it to install):
+
+```
+node tools/package.js spike dist/spellcheck-spike.ccx
+```
+
 `spike/` is a throwaway test plugin for ticket 01; see `spike/CHECKLIST.md`.

@@ -10,7 +10,7 @@ document with many text layers, and the README has a short install guide.
 
 - [ ] Full checklist passes on Photoshop 24+ on Windows
 - [ ] A document with 100+ text layers stays responsive
-- [ ] README install guide (UXP Developer Tool) is written
+- [ ] README install guide (double-click the `.ccx`) is written
 - [ ] Spec 001 closed; M1 marked done
 
 ## Comments

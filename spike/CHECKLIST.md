@@ -3,16 +3,18 @@
 Throwaway test plugin. It only answers three questions; it will be deleted once
 the answers are in. It doesn't change your document (only test C opens a dialog).
 
-## 0. One-time setup
+## 0. Install
 
-1. Get the code: download the branch `claude/festive-einstein-cx9dcw` from GitHub
-   (green **Code** button → **Download ZIP**) and unzip it.
-2. In Photoshop: **Edit → Preferences → Plugins**, tick **Enable Developer Mode**,
-   restart Photoshop.
-3. Install **UXP Developer Tools** from the Creative Cloud app (Apps → search "UXP").
-4. Open UXP Developer Tools → **Add Plugin** → pick `spike/manifest.json` from the
-   unzipped folder → on its row click **⋯ → Load**.
-5. In Photoshop: **Plugins → Spell Check Spike** opens the panel.
+1. Get `dist\spellcheck-spike.ccx` from the repo download (or the copy sent in chat).
+2. Close Photoshop, then double-click `spellcheck-spike.ccx`. The Creative Cloud
+   app opens and asks to install it; it warns that the plugin is not from the
+   Adobe Marketplace. Accept, and install it for Photoshop.
+3. Start Photoshop: **Plugins → Spell Check Spike** opens the panel.
+
+To remove it later: Creative Cloud app → **Stock & Marketplace** (or **Plugins**)
+→ **Manage plugins** → Spell Check Spike → Uninstall.
+
+If the double-click doesn't install it, tell me the exact message.
 
 ## 1. Test document
 

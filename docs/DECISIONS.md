@@ -26,3 +26,8 @@ UXP is the current plugin system (Photoshop 22+, required for the store), and th
 built-in check can't be queried for results, so the panel needs its own checker.
 `nspell` (small, MIT) reads Hunspell dictionaries, the same family Photoshop uses,
 so both should mostly agree.
+
+## 0006: Install from a .ccx, not the UXP Developer Tool
+The owner doesn't want to use the UXP Developer Tool. Every build, the spike
+included, is packed into a `.ccx` by `tools/package.js` (no dependencies) and
+installed by double-clicking it, which is also how other users will install it.
