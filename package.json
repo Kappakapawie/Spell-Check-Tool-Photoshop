@@ -1,0 +1,6 @@
+{
+  "name": "spell-check-tool-photoshop",
+  "private": true,
+  "description": "Dev scripts only; the plugin itself has no build step.",
+  "scripts": { "test": "node --test tests/" }
+}
