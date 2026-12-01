@@ -1,0 +1,24 @@
+// THROWAWAY SPIKE for ticket 01. Run via File > Scripts > Browse (Photoshop 23.5+).
+// Read-only: it only READS menu command titles to find "Check Spelling" and its ID.
+// It does not run any command and does not touch any document.
+const { app, core } = require('photoshop');
+
+async function main() {
+  const found = [];
+  const t0 = Date.now();
+  for (let id = 1; id <= 30000; id++) {
+    let title = '';
+    try { title = await core.getMenuCommandTitle({ commandID: id }); } catch (e) { continue; }
+    if (title && /spell/i.test(String(title))) {
+      let state = '?';
+      try { state = JSON.stringify(await core.getMenuCommandState({ commandID: id })); } catch (e) { state = 'unknown'; }
+      found.push(`ID ${id}: "${title}" (enabled now: ${state})`);
+    }
+  }
+  const secs = Math.round((Date.now() - t0) / 1000);
+  await app.showAlert(found.length
+    ? `Spell commands found (${secs} s):\n\n${found.join('\n')}\n\nPlease send me this text or a screenshot.`
+    : `No spell command found in IDs 1-30000 (${secs} s). Please tell me.`);
+}
+
+main().catch((e) => app.showAlert('FindCheckSpelling error: ' + e));

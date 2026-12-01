@@ -42,3 +42,9 @@ every text layer, including hidden and grouped ones, without touching the docume
   "<unknown> menu item is not currently available" box (0.7 s). All failures so far
   came right after another dialog closed. Spike-5 calls it once, after a short
   pause; the panel test clicks it 3 times with pauses to check the real case.
+- 2026-12-01, spike-5 log: Check Spelling refused again on the first call (owner
+  saw the error box, 2.6 s), so the timing theory was wrong and the earlier
+  "worked" readings are doubtful. Stopped guessing command names: added
+  `FindCheckSpelling.psjs`, a read-only UXP script that scans menu command titles
+  for "spell" and reports the ID and enabled state. Asked the owner whether the
+  dialog ever appeared and whether Edit > Check Spelling works by hand.

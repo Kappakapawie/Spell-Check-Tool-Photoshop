@@ -27,6 +27,14 @@ From then on, double-click `Update.bat` in the folder to update.
 3. At the end it tells you where the log is: `spike\out\live-log.txt`.
    Send me that file.
 
+## 3b. Find the Check Spelling command (read-only)
+
+1. Open any document that has a text layer.
+2. **File → Scripts → Browse…**, pick `spike\FindCheckSpelling.psjs`. If the file
+   picker hides it, set the file type to "All files" or type the name.
+3. It reads menu command names only (runs nothing) and takes up to a minute. When
+   it shows a message, send me that text or a screenshot.
+
 ## 4. Panel test (by hand)
 
 Open **Window → Extensions (Legacy) → Spell Check Spike**. If it isn't listed,
