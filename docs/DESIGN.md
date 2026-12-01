@@ -17,7 +17,8 @@ Cloud app, no UXP Developer Tool), built the same way as the owner's Diagram too
   re-checks when it closes.
 - **Install/Update**: `Install.bat` copies the panel into
   `%APPDATA%\Adobe\CEP\extensions\` and allows unsigned panels for the current
-  user; `Update.bat` pulls the newest version from GitHub. `RunLiveTest.jsx` runs
+  user; `Update.bat` updates the folder from GitHub (git pull in a clone,
+  otherwise the public ZIP) and offers to reinstall installed panels. `RunLiveTest.jsx` runs
   checks inside Photoshop and writes a log the owner sends back.
 
 The panel never changes the document: no marker layers, no styling, no metadata.

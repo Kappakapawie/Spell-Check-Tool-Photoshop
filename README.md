@@ -14,6 +14,14 @@ Installs with a double-click on `Install.bat`: no Creative Cloud app needed.
 American English first. Targets Photoshop 24 and newer on Windows 10 and 11.
 Starts as a personal tool; the aim is a public release.
 
+## Updating
+
+Double-click **`Update.bat`**. It gets the newest version from GitHub into this
+folder: with `git pull` if the folder is a git clone, otherwise by downloading the
+ZIP (no git or GitHub account needed). Files you added are kept, and test logs in
+`out` folders are never touched. If a panel is installed, it offers to reinstall it
+(close Photoshop first), because the installed panel has its own copy.
+
 ## Development
 
 The plugin lives in `plugin/` and has no build step. The checker core is tested in

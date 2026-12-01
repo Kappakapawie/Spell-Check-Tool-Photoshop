@@ -64,7 +64,8 @@ or learn it for good. The panel never changes my document.
 - **Plugin type:** a CEP panel (Adobe's older panel system), the same setup as the
   owner's Diagram tool. `Install.bat` copies it to `%APPDATA%\Adobe\CEP\extensions\`
   and allows unsigned panels for the current user; no Creative Cloud app, no UXP
-  Developer Tool, no admin rights. `Update.bat` pulls the newest version from GitHub.
+  Developer Tool, no admin rights. `Update.bat` updates the folder from GitHub (git pull, or the public ZIP
+  without git) and offers to reinstall installed panels.
   Minimum Photoshop 24. No build step; third-party code is vendored. CEP is being
   retired by Adobe (see `docs/DEADLINES.md`), so the checker core stays free of
   CEP code and only the adapter and panel would be rewritten for UXP.

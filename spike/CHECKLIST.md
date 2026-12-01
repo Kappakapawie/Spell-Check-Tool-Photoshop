@@ -6,8 +6,9 @@ documents; the live test makes its own test document and closes it unsaved.
 
 ## 1. Get the files
 
-Download the newest version again (your copy in `C:\Claude\Spell-Check-Tool-Photoshop`
-is older), or, if that folder is a git clone, run `git pull` in it.
+Your copy in `C:\Claude\Spell-Check-Tool-Photoshop` is older and has no updater yet,
+so download the newest version once more by hand and unzip it over that folder.
+From then on, double-click `Update.bat` in the folder to update.
 
 ## 2. Install
 

@@ -15,6 +15,7 @@ changes the document.
 - [ ] "No typos" and "No document open" states show correctly
 - [ ] Switching document tabs switches the panel
 - [ ] No history state, no change to the document
+- [ ] `Install.bat` installs the real panel; `Update.bat` offers to reinstall it
 - [ ] Manual checklist steps for this ticket pass on the owner's PC
 
 ## Comments
