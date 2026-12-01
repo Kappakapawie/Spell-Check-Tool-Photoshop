@@ -57,13 +57,16 @@ SCS.eventName = function (id) {
     try { return typeIDToStringID(Number(id)) || typeIDToCharID(Number(id)); } catch (e) { return '?'; }
 };
 
-// way: "menu" (app.runMenuItem) or "action" (executeAction with dialogs).
+// Edit > Check Spelling is the Action Manager event "spellCheck" (per an Adobe
+// community post recorded with ScriptingListener; "checkSpelling" as a menu item
+// does not exist). way "all": with checkAll = true; way "plain": no options.
 // The elapsed time shows whether the call waited until the dialog was closed.
 SCS.openCheckSpelling = function (way) {
     var t0 = new Date().getTime();
     try {
-        if (way === 'menu') app.runMenuItem(stringIDToTypeID('checkSpelling'));
-        else executeAction(stringIDToTypeID('checkSpelling'), undefined, DialogModes.ALL);
+        var desc = new ActionDescriptor();
+        if (way === 'all') desc.putBoolean(stringIDToTypeID('checkAll'), true);
+        executeAction(stringIDToTypeID('spellCheck'), desc, DialogModes.ALL);
     } catch (e) {
         return way + ': ERROR ' + e + ' after ' + (new Date().getTime() - t0) + ' ms';
     }

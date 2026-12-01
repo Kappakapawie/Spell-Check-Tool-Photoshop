@@ -54,8 +54,8 @@
 
         if (confirm('Test C: open Photoshop\'s Check Spelling now?\n\nIt opens twice (two different ways). ' +
                 'Each time, just close the dialog (Cancel or Done) without changing anything.')) {
-            L('C: ' + SCS.openCheckSpelling('menu'));
-            L('C: ' + SCS.openCheckSpelling('action'));
+            L('C: ' + SCS.openCheckSpelling('all'));
+            L('C: ' + SCS.openCheckSpelling('plain'));
             L('C: (a time of several seconds means the call waited until the dialog was closed)');
         } else {
             L('C: skipped');

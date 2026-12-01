@@ -20,3 +20,7 @@ every text layer, including hidden and grouped ones, without touching the docume
 - [ ] Results recorded under Comments; spec adjusted if anything failed
 
 ## Comments
+- 2026-12-01: `app.runMenuItem(stringIDToTypeID('checkSpelling'))` fails on the
+  owner's PC with "The object "<unknown> menu item" is not currently available".
+  Switched the spike to the Action Manager event `spellCheck` (with and without
+  `checkAll`), as recorded with ScriptingListener in an Adobe community thread.

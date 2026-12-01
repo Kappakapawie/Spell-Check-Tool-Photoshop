@@ -44,8 +44,8 @@ Make a document with a few text layers (one hidden, one inside a group).
    6. Ctrl+Z, then Ctrl+Shift+Z.
    7. Save the document (Ctrl+S).
    8. Switch to another open document tab and back.
-3. **Open via menu command**, then **Open via action**: did the dialog open each time?
-   Close it each time.
+3. **Open (all layers)**, then **Open (plain)**: did the dialog open each time, and
+   was "Check All Layers" ticked? Close it each time.
 4. **Save log**: it saves to `Documents\SpellCheckSpike\panel-log.txt`. Send me
    that file.
 

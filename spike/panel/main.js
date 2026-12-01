@@ -72,7 +72,7 @@ on('stop', function () {
 });
 
 // ---------- C ----------
-['menu', 'action'].forEach(function (way) {
+['all', 'plain'].forEach(function (way) {
   on(way, function () {
     log('C: ' + way + ' - calling');
     return host('SCS.openCheckSpelling(' + JSON.stringify(way) + ')').then(function (r) { log('C: ' + r); });
