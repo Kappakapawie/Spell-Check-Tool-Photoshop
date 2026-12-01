@@ -53,11 +53,13 @@
         check('reading does not change saved state', d.savedBefore === d.savedAfter);
         L('read time: ' + d.ms + ' ms');
 
-        if (confirm('Test C: open Photoshop\'s Check Spelling now?\n\nIt opens twice. ' +
-                'First time: close it with DONE (or Ignore until it finishes). ' +
-                'Second time: close it with CANCEL. Don\'t change any words.')) {
-            L('C, first (Done): ' + SCS.openCheckSpelling());
-            L('C, second (Cancel): ' + SCS.openCheckSpelling());
+        if (confirm('Test C: open Photoshop\'s Check Spelling now?\n\n' +
+                'It opens once. Close it with Done or Cancel; don\'t change any words.')) {
+            // Let Photoshop finish closing this question first: calling Check Spelling
+            // right after another dialog closed was refused in earlier runs.
+            app.refresh();
+            $.sleep(1000);
+            L('C: ' + SCS.openCheckSpelling());
         } else {
             L('C: skipped');
         }

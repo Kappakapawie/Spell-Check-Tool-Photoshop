@@ -22,8 +22,8 @@ From then on, double-click `Update.bat` in the folder to update.
 
 1. **File → Scripts → Browse…**, pick `spike\RunLiveTest.jsx`.
 2. It builds a test document, reads it, and asks whether to open Check Spelling.
-   Say **Yes**. The dialog opens twice: close it the first time with **Done** and
-   the second time with **Cancel**, without changing any words.
+   Say **Yes**. Check Spelling opens once; close it with Done or Cancel without
+   changing any words. If an error box appears instead, click OK; the log records it.
 3. At the end it tells you where the log is: `spike\out\live-log.txt`.
    Send me that file.
 
@@ -44,8 +44,9 @@ Make a document with a few text layers (one hidden, one inside a group).
    6. Ctrl+Z, then Ctrl+Shift+Z.
    7. Save the document (Ctrl+S).
    8. Switch to another open document tab and back.
-3. **Open Check Spelling**: did the dialog open, and was "Check All Layers" ticked?
-   Close it.
+3. **Open Check Spelling**: click it, close the dialog, wait a few seconds, and
+   click it again; do that 3 times. Did the dialog open every time, or did the
+   "<unknown> menu item" error box appear? Was "Check All Layers" ticked?
 4. **Save log**: it saves to `Documents\SpellCheckSpike\panel-log.txt`. Send me
    that file.
 

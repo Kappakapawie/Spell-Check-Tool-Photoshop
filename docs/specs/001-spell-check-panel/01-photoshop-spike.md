@@ -36,3 +36,9 @@ every text layer, including hidden and grouped ones, without touching the docume
   normally after 27 s (closed with Done: no exception). With `checkAll` it ended
   after 5 s with "User cancelled" (dialog or error box: asked the owner). Spike-4
   keeps `runMenuItem(checkSpelling)`, proven in the first log.
+- 2026-12-01, spike-4 log: first `runMenuItem(checkSpelling)` opened the dialog
+  (29 s; Done also throws "User cancelled", so Done and Cancel look the same);
+  the second call, made right after the first dialog closed, was refused with the
+  "<unknown> menu item is not currently available" box (0.7 s). All failures so far
+  came right after another dialog closed. Spike-5 calls it once, after a short
+  pause; the panel test clicks it 3 times with pauses to check the real case.

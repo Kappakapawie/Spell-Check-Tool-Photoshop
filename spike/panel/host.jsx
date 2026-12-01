@@ -1,7 +1,7 @@
 // THROWAWAY SPIKE for ticket 01. ExtendScript (ES3): no JSON, no Array.map.
 // Loaded by the panel (manifest ScriptPath) and by RunLiveTest.jsx.
 var SCS = SCS || {};
-SCS.VERSION = 'spike-4 (checkSpelling menu item)';
+SCS.VERSION = 'spike-5 (one Check Spelling call)';
 
 SCS.q = function (s) {
     return '"' + String(s)
@@ -60,7 +60,7 @@ SCS.eventName = function (id) {
 
 // Opens Edit > Check Spelling. Confirmed on Photoshop 25.5: runMenuItem with
 // "checkSpelling" opens the dialog and waits until it is closed. Closing it with
-// Cancel throws "User cancelled the operation"; that is a normal close, not an error.
+// Done or Cancel throws "User cancelled the operation"; that is a normal close.
 // (executeAction with "checkSpelling" shows "<unknown> menu item is not available".)
 SCS.openCheckSpelling = function () {
     var t0 = new Date().getTime();
@@ -68,7 +68,12 @@ SCS.openCheckSpelling = function () {
         app.runMenuItem(stringIDToTypeID('checkSpelling'));
     } catch (e) {
         var ms = new Date().getTime() - t0;
-        if (String(e).indexOf('cancelled') >= 0) return 'closed with Cancel after ' + ms + ' ms';
+        // Done and Cancel both throw "User cancelled". A refusal shows Photoshop's
+        // "<unknown> menu item is not currently available" box first; clicking OK on
+        // it also throws "cancelled", so a very short time means it was refused.
+        if (String(e).indexOf('cancelled') >= 0) {
+            return (ms < 1500 ? 'REFUSED (error box, closed after ' : 'dialog closed after ') + ms + ' ms';
+        }
         return 'ERROR ' + e + ' after ' + ms + ' ms';
     }
     return 'closed normally after ' + (new Date().getTime() - t0) + ' ms';
