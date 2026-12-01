@@ -25,4 +25,5 @@ Underlines exist only in the panel, because Photoshop gives plugins no way to dr
 on text or locate words on the canvas. Fixing is left to Photoshop's own dialog.
 
 CEP is being retired by Adobe (`docs/DEADLINES.md`). The checker core has no CEP
-code, so a UXP version only needs a new adapter and panel.
+code, so a UXP version only needs a new adapter and small panel changes (0008: one narrow
+adapter interface, and only HTML/CSS that UXP also supports).

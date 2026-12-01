@@ -86,6 +86,10 @@ or learn it for good. The panel never changes my document.
     the typo count and the "No typos" / "No document" states; the "Check spelling"
     button; right-click menu with Ignore and Learn; a small learned-words list with
     remove.
+- **Built for a UXP port (0008):** the adapter is one narrow interface: list text
+  layers, notify on text edits and document open/switch/close, select a layer,
+  open Check Spelling, load and save word lists. The panel and core never call
+  Photoshop or CEP directly. The panel uses only HTML/CSS that UXP also supports.
 - **Re-checking:** on document open or switch, check all layers. On a committed
   text edit, re-check only the changed layer. After the Check Spelling dialog
   closes, check all layers.

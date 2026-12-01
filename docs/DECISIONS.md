@@ -38,3 +38,10 @@ plugins can only be installed through those. Their Diagram tool already runs a C
 panel copied into place by `Install.bat`, so this tool does the same. CEP is retired
 on a known timeline (`docs/DEADLINES.md`): fine for personal use now, but the public
 release (M2) must be UXP. `nspell` and the Hunspell dictionary (0005) stay.
+
+## 0008: Keep the UXP rebuild small
+CEP is retired on a known timeline, so the code is shaped for a cheap UXP port. All
+Photoshop access goes through one narrow adapter (list text layers, notify on edits
+and document changes, select a layer, open Check Spelling, load and save word
+lists); a UXP version replaces only that. The panel uses only HTML and CSS that UXP
+also supports (e.g. squiggles as borders or backgrounds, not CEP-only CSS).
