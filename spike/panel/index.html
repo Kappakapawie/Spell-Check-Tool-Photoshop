@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { background: #323232; color: #ddd; font: 12px sans-serif; padding: 8px; margin: 0; }
+    h3 { margin: 10px 0 4px; font-size: 12px; }
+    button { margin: 2px 2px 2px 0; }
+    #log { width: 100%; height: 220px; box-sizing: border-box; font: 11px monospace;
+           background: #222; color: #ddd; border: 1px solid #555; }
+  </style>
+</head>
+<body>
+  <div>THROWAWAY SPIKE: answers 3 questions, then gets deleted.</div>
+
+  <h3>A. Read text layers</h3>
+  <button id="read">Read layers</button>
+
+  <h3>B. Events</h3>
+  <button id="listen">Start listening</button>
+  <button id="stop">Stop listening</button>
+
+  <h3>C. Check Spelling</h3>
+  <button id="menu">Open via menu command</button>
+  <button id="action">Open via action</button>
+
+  <h3>Log</h3>
+  <button id="save">Save log</button>
+  <button id="copy">Copy log</button>
+  <button id="clear">Clear</button>
+  <textarea id="log" readonly></textarea>
+
+  <script src="main.js"></script>
+</body>
+</html>
