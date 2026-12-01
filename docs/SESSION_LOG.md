@@ -9,10 +9,13 @@ Newest at the top. Each entry: date, done, next, blockers, spec status.
   `docs/DEADLINES.md` (Adobe's CEP retirement: Marketplace closes to new CEP
   plugins March 2027, CEP off by default December 2027) and a session-start
   reminder rule in `CLAUDE.md`.
-- **Next:** owner approves the revised spec 001; then rebuild the spike (01) as a
-  CEP panel with `Install.bat` and `RunLiveTest.jsx`.
-- **Blockers:** spec approval; tickets 04-08 wait on the spike.
-- **Spec status:** 001 revised for CEP; 01 ready-for-agent, 02 and 03 done, 04-08
+- **Also done:** owner approved the CEP spec and decision 0008 (narrow adapter for a
+  cheap UXP port); rebuilt the spike (01) as a CEP panel with `Install.bat`,
+  `Uninstall.bat` and `RunLiveTest.jsx`.
+- **Next:** owner runs `spike/CHECKLIST.md` and sends `spike/out/live-log.txt` and
+  `Documents/SpellCheckSpike/panel-log.txt`; then ticket 04.
+- **Blockers:** tickets 04-08 wait on the spike results.
+- **Spec status:** 001 revised for CEP; 01 in-progress (waiting on owner), 02 and 03 done, 04-08
   ready-for-agent.
 
 ## 2026-12-01
