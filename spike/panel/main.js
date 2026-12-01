@@ -73,11 +73,9 @@ on('stop', function () {
 });
 
 // ---------- C ----------
-['all', 'plain'].forEach(function (way) {
-  on(way, function () {
-    log('C: ' + way + ' - calling');
-    return host('SCS.openCheckSpelling(' + JSON.stringify(way) + ')').then(function (r) { log('C: ' + r); });
-  });
+on('spell', function () {
+  log('C: opening Check Spelling');
+  return host('SCS.openCheckSpelling()').then(function (r) { log('C: ' + r); });
 });
 
 // ---------- Log ----------

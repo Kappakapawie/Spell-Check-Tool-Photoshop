@@ -1,7 +1,7 @@
 // THROWAWAY SPIKE for ticket 01. ExtendScript (ES3): no JSON, no Array.map.
 // Loaded by the panel (manifest ScriptPath) and by RunLiveTest.jsx.
 var SCS = SCS || {};
-SCS.VERSION = 'spike-3 (spellCheck event)';
+SCS.VERSION = 'spike-4 (checkSpelling menu item)';
 
 SCS.q = function (s) {
     return '"' + String(s)
@@ -58,20 +58,20 @@ SCS.eventName = function (id) {
     try { return typeIDToStringID(Number(id)) || typeIDToCharID(Number(id)); } catch (e) { return '?'; }
 };
 
-// Edit > Check Spelling is the Action Manager event "spellCheck" (per an Adobe
-// community post recorded with ScriptingListener; "checkSpelling" as a menu item
-// does not exist). way "all": with checkAll = true; way "plain": no options.
-// The elapsed time shows whether the call waited until the dialog was closed.
-SCS.openCheckSpelling = function (way) {
+// Opens Edit > Check Spelling. Confirmed on Photoshop 25.5: runMenuItem with
+// "checkSpelling" opens the dialog and waits until it is closed. Closing it with
+// Cancel throws "User cancelled the operation"; that is a normal close, not an error.
+// (executeAction with "checkSpelling" shows "<unknown> menu item is not available".)
+SCS.openCheckSpelling = function () {
     var t0 = new Date().getTime();
     try {
-        var desc = new ActionDescriptor();
-        if (way === 'all') desc.putBoolean(stringIDToTypeID('checkAll'), true);
-        executeAction(stringIDToTypeID('spellCheck'), desc, DialogModes.ALL);
+        app.runMenuItem(stringIDToTypeID('checkSpelling'));
     } catch (e) {
-        return way + ': ERROR ' + e + ' after ' + (new Date().getTime() - t0) + ' ms';
+        var ms = new Date().getTime() - t0;
+        if (String(e).indexOf('cancelled') >= 0) return 'closed with Cancel after ' + ms + ' ms';
+        return 'ERROR ' + e + ' after ' + ms + ' ms';
     }
-    return way + ': returned after ' + (new Date().getTime() - t0) + ' ms';
+    return 'closed normally after ' + (new Date().getTime() - t0) + ' ms';
 };
 
 SCS.writeLog = function (text) {

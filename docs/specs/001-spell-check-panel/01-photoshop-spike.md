@@ -24,3 +24,10 @@ every text layer, including hidden and grouped ones, without touching the docume
   owner's PC with "The object "<unknown> menu item" is not currently available".
   Switched the spike to the Action Manager event `spellCheck` (with and without
   `checkAll`), as recorded with ScriptingListener in an Adobe community thread.
+- 2026-12-01, correction: the owner's live log (Photoshop 25.5, Windows) shows
+  `app.runMenuItem(stringIDToTypeID('checkSpelling'))` DOES open Check Spelling and
+  waits until it is closed (133 s); Cancel throws "User cancelled the operation".
+  The error box came from `executeAction` with `checkSpelling`. The `spellCheck`
+  switch was a mistake; the spike is back on `runMenuItem`. Test A (reading layers)
+  passed in full: 4/4 layers incl. hidden and nested, line break kept, 29 ms, no
+  history state, saved state unchanged.
