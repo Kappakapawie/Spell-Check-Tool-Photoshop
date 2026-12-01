@@ -31,3 +31,8 @@ every text layer, including hidden and grouped ones, without touching the docume
   switch was a mistake; the spike is back on `runMenuItem`. Test A (reading layers)
   passed in full: 4/4 layers incl. hidden and nested, line break kept, 29 ms, no
   history state, saved state unchanged.
+- 2026-12-01, owner's second live log (in-between version, before spike-4):
+  `executeAction(spellCheck)` without options opened the dialog and returned
+  normally after 27 s (closed with Done: no exception). With `checkAll` it ended
+  after 5 s with "User cancelled" (dialog or error box: asked the owner). Spike-4
+  keeps `runMenuItem(checkSpelling)`, proven in the first log.
