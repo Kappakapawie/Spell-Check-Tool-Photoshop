@@ -2,6 +2,19 @@
 
 Newest at the top. Each entry: date, done, next, blockers, spec status.
 
+## 2026-12-01 (later)
+- **Done:** owner won't use the UXP Developer Tool or the Creative Cloud app, so the
+  plan moved to a CEP panel installed by `Install.bat`, like the owner's Diagram
+  tool (0007). Removed the UXP spike and `.ccx` packaging. Added
+  `docs/DEADLINES.md` (Adobe's CEP retirement: Marketplace closes to new CEP
+  plugins March 2027, CEP off by default December 2027) and a session-start
+  reminder rule in `CLAUDE.md`.
+- **Next:** owner approves the revised spec 001; then rebuild the spike (01) as a
+  CEP panel with `Install.bat` and `RunLiveTest.jsx`.
+- **Blockers:** spec approval; tickets 04-08 wait on the spike.
+- **Spec status:** 001 revised for CEP; 01 ready-for-agent, 02 and 03 done, 04-08
+  ready-for-agent.
+
 ## 2026-12-01
 - **Done:** bootstrapped the repo; settled vision, goals G1-G4 and milestones M1/M2;
   switched the plan to use Photoshop's built-in Check Spelling for fixing (0003-0005);
