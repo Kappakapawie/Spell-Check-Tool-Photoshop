@@ -22,3 +22,6 @@ Node 18+ (no install needed):
 ```
 npm test
 ```
+
+`spike/` is a throwaway test panel for ticket 01 (`Install.bat`, `RunLiveTest.jsx`);
+see `spike/CHECKLIST.md`.
