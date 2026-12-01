@@ -1,2 +1,3 @@
-*.bat text eol=crlf
-*.cmd text eol=crlf
+# Windows batch files must keep CRLF bytes, also in GitHub ZIP downloads.
+*.bat -text
+*.cmd -text
