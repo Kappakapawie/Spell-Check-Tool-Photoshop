@@ -10,3 +10,19 @@ stays versioned next to the code.
 ## 0002: Decision log replaces ADRs
 Separate ADR files are heavier than this project needs. Decisions are appended here
 instead of to `docs/adr/`.
+
+## 0003: Fixing goes through Photoshop's built-in Check Spelling
+Photoshop already has a spell-check dialog that replaces words safely, keeping
+mixed styling. The panel only finds and shows typos and opens that dialog; it never
+edits text itself, which removes the risk of wiping per-word styling.
+
+## 0004: Underlines live in the panel, never in the document
+Plugins can't draw on Photoshop's text or get word positions, and marker layers or
+underline styling would leak into the PSD, undo history and exports. So the
+squiggles are drawn in the panel's copy of each layer's text.
+
+## 0005: UXP plugin with nspell and the Hunspell en_US dictionary
+UXP is the current plugin system (Photoshop 22+, required for the store), and the
+built-in check can't be queried for results, so the panel needs its own checker.
+`nspell` (small, MIT) reads Hunspell dictionaries, the same family Photoshop uses,
+so both should mostly agree.
