@@ -58,6 +58,8 @@ Do every step without asking. Commit each kind of change separately.
 ## 2. Orient, then grill
 - Read all `.md` files in the repo root and `docs/` (not `.claude/skills/`).
   Don't recite them.
+- If `docs/DEADLINES.md` exists, check it against today's date first and remind
+  me of anything due within 3 months or already past, before anything else.
 - Grill me on what I want this session (or propose the next task from
   `docs/MILESTONES.md`). No code or spec before the grill is done.
 - The grill must settle: milestone (or new milestone / `docs/BACKLOG.md`), risk to
