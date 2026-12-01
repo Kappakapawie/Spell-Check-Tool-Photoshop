@@ -11,6 +11,8 @@ rem Allow unsigned panels for the current user, CEP 9 to 13. The Diagram tool ne
 for %%v in (9 10 11 12 13) do reg add "HKCU\Software\Adobe\CSXS.%%v" /v PlayerDebugMode /t REG_SZ /d 1 /f >nul
 
 if exist "%DEST%" rmdir /s /q "%DEST%"
+rem Clear the panel's CEP cache so Photoshop cannot keep an old copy.
+for /d %%c in ("%TEMP%\cep_cache\*spellchecktool.spike*") do rmdir /s /q "%%c"
 xcopy "%SRC%" "%DEST%" /E /I /Y /Q >nul
 if errorlevel 1 goto failed
 

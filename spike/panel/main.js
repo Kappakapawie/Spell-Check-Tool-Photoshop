@@ -19,7 +19,8 @@ function on(id, fn) {
 
 var env = JSON.parse(cep.getHostEnvironment());
 var extId = cep.getExtensionId();
-log('Host', env.appName, env.appVersion, '| extension', extId);
+log('Host', env.appName, env.appVersion, '| extension', extId, '| loaded from', location.href);
+host('SCS.VERSION').then(function (v) { log('Spike version: ' + v); });
 
 // ---------- A ----------
 on('read', function () {

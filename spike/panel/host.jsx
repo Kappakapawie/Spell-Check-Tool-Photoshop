@@ -1,6 +1,7 @@
 // THROWAWAY SPIKE for ticket 01. ExtendScript (ES3): no JSON, no Array.map.
 // Loaded by the panel (manifest ScriptPath) and by RunLiveTest.jsx.
 var SCS = SCS || {};
+SCS.VERSION = 'spike-3 (spellCheck event)';
 
 SCS.q = function (s) {
     return '"' + String(s)

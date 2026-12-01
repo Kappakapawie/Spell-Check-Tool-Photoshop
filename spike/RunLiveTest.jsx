@@ -23,6 +23,7 @@
 
     try {
         $.evalFile(File(here + '/panel/host.jsx'));
+        L('Spike version: ' + SCS.VERSION + ' | run from ' + File($.fileName).fsName);
         L('Photoshop ' + app.version + ' | ' + $.os + ' | ' + new Date());
 
         doc = app.documents.add(UnitValue(800, 'px'), UnitValue(600, 'px'), 72,
