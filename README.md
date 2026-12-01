@@ -12,3 +12,14 @@ Words can be ignored for a document or learned for good.
 
 American English first. Targets Photoshop 24 and newer on Windows 10 and 11.
 Starts as a personal tool; the aim is a public release.
+
+## Development
+
+The plugin lives in `plugin/` and has no build step. The checker core is tested in
+Node 18+ (no install needed):
+
+```
+npm test
+```
+
+`spike/` is a throwaway test plugin for ticket 01; see `spike/CHECKLIST.md`.
