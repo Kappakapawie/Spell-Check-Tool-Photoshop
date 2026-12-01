@@ -10,6 +10,7 @@ processor does, and keeps checking every time a text layer is edited. Fixing goe
 through Photoshop's own Check Spelling, which the panel opens with one click.
 Words can be ignored for a document or learned for good.
 
+Installs with a double-click on `Install.bat`: no Creative Cloud app needed.
 American English first. Targets Photoshop 24 and newer on Windows 10 and 11.
 Starts as a personal tool; the aim is a public release.
 
@@ -21,11 +22,3 @@ Node 18+ (no install needed):
 ```
 npm test
 ```
-
-Packing a plugin folder into an installable `.ccx` (double-click it to install):
-
-```
-node tools/package.js spike dist/spellcheck-spike.ccx
-```
-
-`spike/` is a throwaway test plugin for ticket 01; see `spike/CHECKLIST.md`.

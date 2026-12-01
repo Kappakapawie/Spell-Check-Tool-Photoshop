@@ -31,3 +31,10 @@ so both should mostly agree.
 The owner doesn't want to use the UXP Developer Tool. Every build, the spike
 included, is packed into a `.ccx` by `tools/package.js` (no dependencies) and
 installed by double-clicking it, which is also how other users will install it.
+
+## 0007: A CEP panel installed by Install.bat (replaces the UXP part of 0005, and 0006)
+The owner won't use the Creative Cloud app or the UXP Developer Tool, and UXP
+plugins can only be installed through those. Their Diagram tool already runs a CEP
+panel copied into place by `Install.bat`, so this tool does the same. CEP is retired
+on a known timeline (`docs/DEADLINES.md`): fine for personal use now, but the public
+release (M2) must be UXP. `nspell` and the Hunspell dictionary (0005) stay.

@@ -61,17 +61,22 @@ or learn it for good. The panel never changes my document.
 
 ## Implementation Decisions
 
-- **Plugin type:** a UXP panel plugin, manifest v5, minimum Photoshop version 24.0,
-  installed by double-clicking a `.ccx` package (Creative Cloud desktop app), also for M1; no UXP Developer Tool. No build step if avoidable; any
-  third-party code is vendored.
+- **Plugin type:** a CEP panel (Adobe's older panel system), the same setup as the
+  owner's Diagram tool. `Install.bat` copies it to `%APPDATA%\Adobe\CEP\extensions\`
+  and allows unsigned panels for the current user; no Creative Cloud app, no UXP
+  Developer Tool, no admin rights. `Update.bat` pulls the newest version from GitHub.
+  Minimum Photoshop 24. No build step; third-party code is vendored. CEP is being
+  retired by Adobe (see `docs/DEADLINES.md`), so the checker core stays free of
+  CEP code and only the adapter and panel would be rewritten for UXP.
 - **Three modules:**
-  - **Checker core:** pure JavaScript, no Photoshop or UXP APIs. Interface, roughly:
+  - **Checker core:** pure JavaScript, no Photoshop, CEP or UXP APIs. Interface, roughly:
     `check(text, { ignored, learned }) → typos`, where each typo has the word, its
     start and end offsets in the text, and a kind: `misspelled`, `repeated` or
     `capitalization`. Owns tokenising (apostrophes, hyphens, line breaks, skipping
     URLs, emails and words with digits) and all the rules. Uses `nspell` with the
     Hunspell `en_US` dictionary.
-  - **Photoshop adapter:** the only module that talks to Photoshop. Lists the text
+  - **Photoshop adapter:** the only module that talks to Photoshop: ExtendScript
+    (`.jsx`) run by the panel, plus Photoshop event notifications. Lists the text
     layers of the active document (recursing through groups, including hidden
     layers) with ids, names and text; reports document open/switch/close and text
     edits being committed (via Photoshop event notifications); selects a layer by
@@ -84,14 +89,15 @@ or learn it for good. The panel never changes my document.
 - **Re-checking:** on document open or switch, check all layers. On a committed
   text edit, re-check only the changed layer. After the Check Spelling dialog
   closes, check all layers.
-- **Storage:** learned words in a file in the plugin's data folder, shared by all
-  documents. Ignored words per document in the plugin's data folder, keyed by the
+- **Storage:** learned words in a file in the user's app-data folder for the tool,
+  shared by all documents. Ignored words per document in the same folder, keyed by the
   document's file path; unsaved documents keep them in memory for the session.
   Nothing is stored in the PSD.
 - **Opening Check Spelling:** through Photoshop's menu command (with "Check All
   Layers"), which leaves the actual replacing to Photoshop.
-- **Risk spike first:** before the full build, a minimal plugin confirms on the
-  owner's PC that (a) a plugin can open Check Spelling and knows when it closes,
+- **Risk spike first:** before the full build, a minimal CEP panel installed by
+  `Install.bat` (with a `RunLiveTest.jsx` that writes a log) confirms on the owner's PC
+  that the panel installs and opens, and (a) a plugin can open Check Spelling and knows when it closes,
   (b) it gets notified when a text edit is committed, and (c) it can read the text
   of every text layer, including hidden and grouped ones. If any fails, stop and
   re-plan.
@@ -117,7 +123,8 @@ or learn it for good. The panel never changes my document.
 - Languages other than American English (backlog).
 - Text inside smart objects (backlog).
 - Mac support (backlog).
-- Packaging as `.ccx` and a store listing (M2).
+- The public release (M2). It must be a UXP plugin, because the Adobe Marketplace
+  stops taking new CEP plugins for Photoshop in March 2027 (see `docs/DEADLINES.md`).
 - Reading or syncing Photoshop's own user dictionary (not available to plugins).
 
 ## Further Notes
